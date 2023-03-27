@@ -67,8 +67,8 @@ def doLookupMean(playerid,player_stat):
 def doLookup(playerid,player_stat,player_target):
     try:
         url = 'https://zerscrpt.cfd/omega/nbaData/' + playerid + '.txt'
-        urllib.request.urlretrieve(url, 'retrieval/'+playerid+'.csv')
-        df = pd.read_csv('retrieval/'+playerid+'.csv')
+        urllib.request.urlretrieve(url, 'retrieval/'+playerid+'.txt')
+        df = pd.read_csv('retrieval/'+playerid+'.txt')
     except FileNotFoundError:
         exit(0)
     
