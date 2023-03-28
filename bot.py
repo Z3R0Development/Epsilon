@@ -1,4 +1,4 @@
-import discord, lookup, requests
+import discord, lookup, requests, EPSILON
 
 bot = discord.Bot()
 
@@ -29,6 +29,15 @@ async def lookup_command(
 ):
   lookupReturn = lookup.getPlayerID(player)
   await ctx.respond(f'Lookup of player {player} for sport {sport} is: {lookupReturn}')
+
+@bot.slash_command(name="profile",description="Shows an in-depth view of a player's profile")
+async def profile_command(
+  ctx: discord.ApplicationContext,
+  sport: discord.Option(str,choices=['NBA', 'MLB', 'MLS', 'NFL', 'PGA'],description="Choose the sport for the lookup"),
+  playerid: discord.Option(str, description="Get a player's Player ID by using the \"/lookup\" command")
+):
+  profileReturn = EPSILON.getProfile(playerid)
+  await ctx.respond(embed=profileReturn)
 
 
 bot.run("MTA4ODk1NDEzOTQ5ODc3ODYzNA.GeW3qi.H_RVkvOjoZdzRsCu1VbDKRrWVMqvV3OzCcrN-w")

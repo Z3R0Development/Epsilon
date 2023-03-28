@@ -21,13 +21,13 @@ def getPlayerID(player):
         index = names.index(match[0])
         return ids[index]
     else:
-        return f"Sorry, could not find a player with name {player.title()}"
+        return "UNKNOWN"
     
 def doLookupMean(playerid,player_stat):
     try:
         url = 'https://zerscrpt.cfd/omega/nbaData/' + playerid + '.txt'
-        urllib.request.urlretrieve(url, playerid+'.csv')
-        df = pd.read_csv(playerid+'.csv')
+        urllib.request.urlretrieve(url, 'retrieval/'+playerid+'.txt')
+        df = pd.read_csv('retrieval/'+playerid+'.txt')
     except FileNotFoundError:
         exit(0)
     
